@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style For You — салон краси, барбершоп і школа у Вінниці</title>
+<meta name="claude:search" content="Односторінковий сайт салону краси, барбершопу й школи перукарів. Показує послуги, прайс за залами, біозавивку, роботи, команду, курси, відгуки й контакти, з кнопками онлайн-запису. Світлий стиль: слонова кістка, темно-зелений і рожево-мідний акцент, засічковий заголовок.">
+<meta name="description" content="Стрижки, фарбування, біозавивка й барбер-зал у Вінниці на просп. Юності, 44. Школа перукарів і барберів від Тетяни Ксендзової. Онлайн-запис.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --s:max(1px,min(calc(100vw / 1280),calc(100svh / 800)));
+  --bg:#f6f1ea; --bg2:#efe7dc; --paper:#fffdf9;
+  --ink:#1c2420; --mute:#5d6560;
+  --green:#1f3a30; --green2:#2b4d40;
+  --rose:#c0806a; --rose-ink:#9c5f4a; --rose-soft:#f1dfd6;
+  --line:rgba(31,58,48,.14);
+  --hf:'Cormorant Garamond',Georgia,serif; --bf:'Manrope',system-ui,sans-serif;
+  --r:calc(18*var(--s)); --edge:max(calc(20*var(--s)),calc((100% - calc(1200*var(--s)))/2));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:calc(16*var(--s))/1.6 var(--bf);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--hf);font-weight:600;line-height:1.08;letter-spacing:-.01em;color:var(--green)}
+h1{font-size:clamp(calc(40*var(--s)),5.6vw,calc(74*var(--s)))}
+h2{font-size:clamp(calc(32*var(--s)),3.8vw,calc(52*var(--s)))}
+h3{font-size:calc(26*var(--s))}
+p{max-width:62ch}
+.kick{font:600 calc(12*var(--s))/1 var(--bf);letter-spacing:.16em;text-transform:uppercase;color:var(--rose-ink);margin-bottom:calc(14*var(--s))}
+.wrap{padding:0 var(--edge)}
+section{padding:calc(96*var(--s)) var(--edge)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:calc(24*var(--s));margin-bottom:calc(44*var(--s));flex-wrap:wrap}
+.sh p{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(10*var(--s));height:calc(52*var(--s));padding:0 calc(26*var(--s));border-radius:calc(999*var(--s));font:600 calc(15*var(--s)) var(--bf);text-decoration:none;border:calc(1.5*var(--s)) solid transparent;cursor:pointer;transition:.25s;white-space:nowrap}
+.btn-main{background:var(--green);color:#fff}
+.btn-main:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-line{border-color:var(--green);color:var(--green);background:transparent}
+.btn-line:hover{background:var(--green);color:#fff}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-rose:hover{background:var(--rose-ink)}
+.ph{overflow:hidden;border-radius:var(--r);background:var(--bg2)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}
+.ph:hover img{transform:scale(1.05)}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:50;background:rgba(246,241,234,.94);backdrop-filter:blur(calc(10*var(--s)));border-bottom:calc(1*var(--s)) solid var(--line)}
+.top-in{display:flex;align-items:center;gap:calc(28*var(--s));height:calc(72*var(--s));padding:0 var(--edge)}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:600 calc(26*var(--s)) var(--hf);color:var(--green)}
+.logo small{font:600 calc(9.5*var(--s)) var(--bf);letter-spacing:.22em;text-transform:uppercase;color:var(--rose-ink);margin-top:calc(3*var(--s))}
+.nav{display:flex;gap:calc(22*var(--s));margin-left:auto}
+.nav a{text-decoration:none;font-size:calc(14.5*var(--s));font-weight:500;color:var(--ink);opacity:.82}
+.nav a:hover{opacity:1;color:var(--rose-ink)}
+.top .tel{font-weight:600;text-decoration:none;font-size:calc(15*var(--s));white-space:nowrap}
+.top .btn{height:calc(44*var(--s));padding:0 calc(20*var(--s));font-size:calc(14*var(--s))}
+
+/* перший екран */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:calc(56*var(--s));align-items:center;padding-top:calc(64*var(--s));padding-bottom:calc(72*var(--s))}
+.hero .lead{font-size:calc(18*var(--s));color:var(--mute);margin:calc(22*var(--s)) 0 calc(30*var(--s))}
+.hero .cta{display:flex;gap:calc(12*var(--s));flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:calc(10*var(--s)) calc(26*var(--s));margin-top:calc(34*var(--s));padding-top:calc(24*var(--s));border-top:calc(1*var(--s)) solid var(--line);font-size:calc(14.5*var(--s));color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+.hero-ph{position:relative;padding:0 0 calc(40*var(--s)) calc(40*var(--s))}
+.hero-ph .big{aspect-ratio:4/5;border-radius:calc(220*var(--s)) calc(220*var(--s)) var(--r) var(--r)}
+.hero-ph .small{position:absolute;left:0;bottom:0;width:38%;aspect-ratio:4/5;border:calc(6*var(--s)) solid var(--bg);border-radius:var(--r)}
+.hero-ph .tag{position:absolute;right:-8px;top:46%;background:var(--paper);border-radius:calc(14*var(--s));padding:calc(12*var(--s)) calc(16*var(--s));box-shadow:0 calc(10*var(--s)) calc(30*var(--s)) rgba(31,58,48,.12);font-size:calc(13.5*var(--s));line-height:1.35;max-width:calc(190*var(--s))}
+.hero-ph .tag b{display:block;font:600 calc(19*var(--s)) var(--hf);color:var(--green)}
+
+/* консультація */
+.free{margin:0 var(--edge);background:var(--green);color:#f3efe8;border-radius:calc(24*var(--s));padding:calc(34*var(--s)) calc(40*var(--s));display:flex;align-items:center;gap:calc(28*var(--s));justify-content:space-between;flex-wrap:wrap}
+.free h3{color:#fff;font-size:calc(30*var(--s))}
+.free p{opacity:.82;margin-top:calc(6*var(--s))}
+
+/* напрями */
+.dirs{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(16*var(--s))}
+.dir{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;border:calc(1*var(--s)) solid var(--line);transition:.3s}
+.dir:hover{transform:translateY(-4px);box-shadow:0 calc(14*var(--s)) calc(34*var(--s)) rgba(31,58,48,.1)}
+.dir .ph{aspect-ratio:4/5;border-radius:0}
+.dir div.t{padding:calc(18*var(--s)) calc(18*var(--s)) calc(20*var(--s))}
+.dir h3{font-size:calc(23*var(--s))}
+.dir p{font-size:calc(14*var(--s));color:var(--mute);margin-top:calc(6*var(--s))}
+.dir .pr{display:block;margin-top:calc(12*var(--s));font-weight:600;color:var(--rose-ink);font-size:calc(14*var(--s))}
+
+/* прайс */
+.price{background:var(--paper)}
+.tabs{display:flex;gap:calc(8*var(--s));flex-wrap:wrap;margin-bottom:calc(28*var(--s))}
+.tab{height:calc(44*var(--s));padding:0 calc(20*var(--s));border-radius:calc(999*var(--s));border:calc(1.5*var(--s)) solid var(--line);background:transparent;font:600 calc(14.5*var(--s)) var(--bf);color:var(--ink);cursor:pointer;transition:.2s}
+.tab[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(56*var(--s))}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:calc(16*var(--s));padding:calc(15*var(--s)) 0;border-bottom:calc(1*var(--s)) dashed var(--line)}
+.row span{font-size:calc(15.5*var(--s))}
+.row small{display:block;color:var(--mute);font-size:calc(13*var(--s))}
+.row b{white-space:nowrap;font-weight:600}
+.pnote{margin-top:calc(28*var(--s));display:flex;justify-content:space-between;align-items:center;gap:calc(20*var(--s));flex-wrap:wrap;color:var(--mute);font-size:calc(14.5*var(--s))}
+
+/* біозавивка */
+.curl{display:grid;grid-template-columns:1fr 1fr;gap:calc(64*var(--s));align-items:center}
+.curl-ph{display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--s))}
+.curl-ph .ph{aspect-ratio:4/5}
+.curl-ph figcaption{font-size:calc(13*var(--s));color:var(--mute);margin-top:calc(8*var(--s))}
+.curl-ph figure:nth-child(2){margin-top:calc(56*var(--s))}
+.curl ul{list-style:none;margin:calc(24*var(--s)) 0 calc(30*var(--s));display:grid;gap:calc(12*var(--s))}
+.curl li{display:flex;gap:calc(12*var(--s));align-items:flex-start}
+.curl li:before{content:"";flex:0 0 calc(8*var(--s));height:calc(8*var(--s));margin-top:calc(9*var(--s));border-radius:50%;background:var(--rose)}
+.curl .prices{display:flex;gap:calc(12*var(--s));flex-wrap:wrap;margin-bottom:calc(28*var(--s))}
+.curl .prices div{background:var(--rose-soft);border-radius:calc(14*var(--s));padding:calc(12*var(--s)) calc(16*var(--s));font-size:calc(14*var(--s))}
+.curl .prices b{display:block;font:600 calc(22*var(--s)) var(--hf);color:var(--green)}
+
+/* роботи */
+.works{background:var(--bg2)}
+.grid{columns:4 calc(240*var(--s));column-gap:calc(14*var(--s))}
+.grid figure{break-inside:avoid;margin-bottom:calc(14*var(--s))}
+.grid .ph img{height:auto}
+
+/* про майстра */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:calc(64*var(--s));align-items:center}
+.about .ph{aspect-ratio:4/5;border-radius:var(--r) var(--r) calc(220*var(--s)) calc(220*var(--s))}
+.about p+p{margin-top:calc(14*var(--s))}
+.about .lead{font-size:calc(18*var(--s));margin:calc(18*var(--s)) 0 calc(16*var(--s))}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(12*var(--s));margin-top:calc(30*var(--s))}
+.team div{background:var(--paper);border:calc(1*var(--s)) solid var(--line);border-radius:calc(14*var(--s));padding:calc(14*var(--s)) calc(16*var(--s))}
+.team b{display:block;font:600 calc(20*var(--s)) var(--hf);color:var(--green)}
+.team span{font-size:calc(13.5*var(--s));color:var(--mute)}
+
+/* школа */
+.school{background:var(--green);color:#efe9e0}
+.school h2,.school h3{color:#fff}
+.school .kick{color:#e7b4a2}
+.school .sh p{color:rgba(239,233,224,.75)}
+.sc-top{display:grid;grid-template-columns:1.1fr .9fr;gap:calc(56*var(--s));align-items:start}
+.why{display:grid;gap:calc(14*var(--s));margin-top:calc(8*var(--s))}
+.why div{border-top:calc(1*var(--s)) solid rgba(255,255,255,.16);padding-top:calc(14*var(--s))}
+.why b{display:block;font:600 calc(22*var(--s)) var(--hf);color:#fff}
+.why span{font-size:calc(14.5*var(--s));opacity:.78}
+.sc-ph{display:grid;grid-template-columns:1fr 1fr;gap:calc(12*var(--s))}
+.sc-ph .ph{aspect-ratio:3/4;background:#2b4d40}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14*var(--s));margin-top:calc(56*var(--s))}
+.course{border:calc(1*var(--s)) solid rgba(255,255,255,.18);border-radius:var(--r);padding:calc(22*var(--s));display:flex;flex-direction:column;gap:calc(8*var(--s));background:rgba(255,255,255,.03)}
+.course small{font-size:calc(12*var(--s));letter-spacing:.14em;text-transform:uppercase;color:#e7b4a2;font-weight:600}
+.course h3{font-size:calc(24*var(--s))}
+.course p{font-size:calc(14*var(--s));opacity:.78}
+.course b{margin-top:auto;padding-top:calc(8*var(--s));font-weight:600}
+.sc-cta{display:flex;gap:calc(12*var(--s));flex-wrap:wrap;margin-top:calc(36*var(--s));align-items:center}
+.sc-cta .btn-line{border-color:#efe9e0;color:#efe9e0}
+.sc-cta .btn-line:hover{background:#efe9e0;color:var(--green)}
+.sc-cta p{font-size:calc(14*var(--s));opacity:.75}
+
+/* відгуки */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16*var(--s))}
+.rev{background:var(--paper);border:calc(1*var(--s)) solid var(--line);border-radius:var(--r);padding:calc(26*var(--s));display:flex;flex-direction:column;gap:calc(16*var(--s))}
+.rev p{font-size:calc(15.5*var(--s))}
+.rev .who{margin-top:auto;font-weight:600;font-size:calc(14.5*var(--s))}
+.rev .who span{display:block;font-weight:400;color:var(--mute);font-size:calc(13*var(--s))}
+.rev.st{background:var(--rose-soft);border-color:transparent}
+
+/* питання */
+.faq{background:var(--paper)}
+.faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:calc(56*var(--s))}
+details{border-bottom:calc(1*var(--s)) solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:calc(22*var(--s)) calc(40*var(--s)) calc(22*var(--s)) 0;font:600 calc(17*var(--s)) var(--bf);position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:calc(4*var(--s));top:calc(16*var(--s));font:400 calc(28*var(--s)) var(--bf);color:var(--rose-ink);transition:.3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 calc(22*var(--s));color:var(--mute)}
+
+/* контакти */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:calc(48*var(--s));align-items:stretch}
+.contact dl{display:grid;gap:calc(22*var(--s));margin:calc(26*var(--s)) 0 calc(32*var(--s))}
+.contact dt{font-size:calc(12*var(--s));letter-spacing:.14em;text-transform:uppercase;color:var(--rose-ink);font-weight:600;margin-bottom:calc(4*var(--s))}
+.contact dd{font-size:calc(17*var(--s))}
+.contact dd a{text-decoration:none}
+.map{border-radius:var(--r);overflow:hidden;min-height:calc(380*var(--s));border:calc(1*var(--s)) solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:calc(380*var(--s));border:0;display:block}
+
+footer{background:var(--ink);color:#cfd3cf;padding:calc(56*var(--s)) var(--edge) calc(34*var(--s))}
+.f-in{display:flex;justify-content:space-between;gap:calc(30*var(--s));flex-wrap:wrap;align-items:end}
+footer .logo b{color:#fff;font-size:calc(46*var(--s))}
+footer nav{display:flex;gap:calc(20*var(--s));flex-wrap:wrap;font-size:calc(14*var(--s))}
+footer nav a{text-decoration:none;opacity:.8}
+footer .copy{margin-top:calc(34*var(--s));font-size:calc(13*var(--s));opacity:.55}
+
+/* плаваюча кнопка (телефон) */
+.fab{display:none}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .top .tel{margin-left:auto}
+  .dirs{grid-template-columns:repeat(3,1fr)}
+  .courses{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  section{padding:calc(68*var(--s)) var(--edge)}
+  .hero,.curl,.about,.sc-top,.faq-in,.contact{grid-template-columns:1fr;gap:calc(36*var(--s))}
+  .hero{padding-top:calc(20*var(--s))}
+  .hero-ph{order:-1;padding:0 0 calc(28*var(--s)) calc(28*var(--s))}
+  .hero-ph .big{aspect-ratio:1/1;border-radius:calc(160*var(--s)) calc(160*var(--s)) var(--r) var(--r)}
+  .hero-ph .tag{display:none}
+  .panel{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  .about .ph{max-width:calc(420*var(--s))}
+}
+@media (max-width:640px){
+  :root{--edge:calc(16*var(--s))}
+  body{font-size:calc(15.5*var(--s))}
+  .top-in{height:calc(62*var(--s));gap:calc(12*var(--s))}
+  .top .tel{display:none}
+  .top .btn{margin-left:auto;height:calc(40*var(--s));padding:0 calc(16*var(--s))}
+  .logo b{font-size:calc(23*var(--s))}
+  .hero .cta .btn{flex:1 1 100%}
+  .free{padding:calc(26*var(--s)) calc(22*var(--s));margin:0 calc(16*var(--s))}
+  .free .btn{width:100%}
+  .dirs{grid-template-columns:1fr 1fr;gap:calc(10*var(--s))}
+  .dir div.t{padding:calc(12*var(--s)) calc(12*var(--s)) calc(14*var(--s))}
+  .dir h3{font-size:calc(19*var(--s))}
+  .dir p{display:none}
+  .dir:last-child{grid-column:span 2}
+  .dir:last-child .ph{aspect-ratio:16/10}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px calc(22*var(--s));padding:0 calc(16*var(--s));scrollbar-width:none}
+  .tab{flex:0 0 auto}
+  .grid{columns:2;column-gap:calc(10*var(--s))}
+  .grid figure{margin-bottom:calc(10*var(--s))}
+  .courses{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr 1fr}
+  .curl-ph figure:nth-child(2){margin-top:calc(36*var(--s))}
+  .fab{display:flex;position:fixed;left:calc(16*var(--s));right:calc(16*var(--s));bottom:calc(14*var(--s));z-index:60;box-shadow:0 calc(10*var(--s)) calc(30*var(--s)) rgba(0,0,0,.22)}
+  footer{padding-bottom:calc(96*var(--s))}
+  footer .logo b{font-size:calc(36*var(--s))}
+}
+html.shot .top{position:relative} html.shot .fab{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#"><b>Style For You</b><small>Beauty &amp; Academy</small></a>
+    <nav class="nav">
+      <a href="#services">Послуги</a>
+      <a href="#price">Ціни</a>
+      <a href="#works">Роботи</a>
+      <a href="#about">Про нас</a>
+      <a href="#school">Навчання</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="tel" href="tel:+380679633046">067 963 30 46</a>
+    <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися</a>
+  </div>
+</header>
+
+<main>
+<!-- перший екран -->
+<section class="hero">
+  <div>
+    <div class="kick">Салон краси · барбершоп · школа · Вінниця</div>
+    <h1>Стрижки, колір і кучері, з якими зручно жити</h1>
+    <p class="lead">Жіночий зал, барбер-зал і власна школа перукарів. Арт-директорка Тетяна Ксендзова понад 20 років працює з кольором і навчає майстрів.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Обрати час онлайн</a>
+      <a class="btn btn-line" href="tel:+380679633046">Подзвонити</a>
+    </div>
+    <div class="facts">
+      <span><b>просп. Юності, 44</b></span>
+      <span>Щодня <b>9:00–20:00</b></span>
+      <span>Біозавивка <b>від 2 000 грн</b></span>
+      <span>Чоловічі стрижки <b>від 300 грн</b></span>
+    </div>
+  </div>
+  <div class="hero-ph">
+    <div class="ph big"><img src="img/hero.jpg" alt="Клієнтка з довгими кучерями після біозавивки в салоні Style For You"></div>
+    <div class="ph small"><img src="img/hero-m.jpg" alt="Чоловіча біозавивка й стрижка"></div>
+  </div>
+</section>
+
+<!-- консультація -->
+<div class="free">
+  <div>
+    <h3>Консультація колориста — безкоштовно</h3>
+    <p>15 хвилин: підберемо відтінок, техніку чи склад для біозавивки й одразу назвемо ціну.</p>
+  </div>
+  <a class="btn btn-rose" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися на консультацію</a>
+</div>
+
+<!-- напрями -->
+<section id="services">
+  <div class="sh">
+    <div><div class="kick">Послуги</div><h2>З чим до нас приходять</h2></div>
+    <p>Від швидкої стрижки під насадку до складного виходу з чорного кольору.</p>
+  </div>
+  <div class="dirs">
+    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-silver.jpg" alt="Холодний блонд"></div><div class="t"><h3>Фарбування й блонд</h3><p>Тон, корені, тотал блонд, балаяж, шатуш, камуфляж сивини.</p><span class="pr">від 1 000 грн</span></div></a>
+    <a class="dir" href="#curl"><div class="ph"><img src="img/curl-long.jpg" alt="Біозавивка на довге волосся"></div><div class="t"><h3>Біозавивка</h3><p>Кучері на коротке й довге волосся, чоловіча біозавивка.</p><span class="pr">від 2 000 грн</span></div></a>
+    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-straight.jpg" alt="Гладке блискуче волосся після відновлення"></div><div class="t"><h3>Відновлення й лікування</h3><p>Ботокс, холодне відновлення, запаювання кольору, лікування шкіри голови.</p><span class="pr">від 500 грн</span></div></a>
+    <a class="dir" href="#price" data-tab="barber"><div class="ph"><img src="img/m-fade.jpg" alt="Чоловіча стрижка з фейдом"></div><div class="t"><h3>Барбер-зал</h3><p>Фейди, стрижки ножицями, бороди лезом, дитячі стрижки з малюнком.</p><span class="pr">від 300 грн</span></div></a>
+    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-brunette.jpg" alt="Укладка довгого волосся"></div><div class="t"><h3>Зачіски й макіяж</h3><p>Вечірні зачіски, голлівудська хвиля, плетіння, макіяж, брови.</p><span class="pr">від 200 грн</span></div></a>
+  </div>
+</section>
+
+<!-- прайс -->
+<section class="price" id="price">
+  <div class="sh">
+    <div><div class="kick">Ціни</div><h2>Обирайте зал і майстра під свій бюджет</h2></div>
+    <p>Та сама послуга в топ-майстра, молодшого майстра чи студента під наглядом — різна ціна.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="vip" aria-selected="true">Жіночий VIP-зал</button>
+    <button class="tab" role="tab" data-t="barber" aria-selected="false">Барбер-зал</button>
+    <button class="tab" role="tab" data-t="junior" aria-selected="false">Молодші майстри</button>
+    <button class="tab" role="tab" data-t="student" aria-selected="false">Студенти й моделі</button>
+  </div>
+
+  <div class="panel" data-p="vip">
+    <div>
+      <div class="row"><span>Консультація колориста<small>колір або біозавивка, 15 хв</small></span><b>безкоштовно</b></div>
+      <div class="row"><span>Фарбування коренів крем-фарбою</span><b>від 1 500 грн</b></div>
+      <div class="row"><span>Фарбування в один тон</span><b>2 000 грн</b></div>
+      <div class="row"><span>Камуфляж сивини й вирівнювання кольору<small>1–2 довжина</small></span><b>2 000 грн</b></div>
+      <div class="row"><span>Тотал блонд, корені до 2 см<small>з тонуванням і ботоксом, 1–2 довжина</small></span><b>4 000 грн</b></div>
+      <div class="row"><span>Балаяж<small>з ботоксом і тонуванням, 2 довжина</small></span><b>5 000 грн</b></div>
+      <div class="row"><span>Air Touch<small>2–3 довжина</small></span><b>7 000 грн</b></div>
+    </div>
+    <div>
+      <div class="row"><span>Вихід з чорного<small>3 етапи, з ботоксом і тонуванням</small></span><b>від 7 000 грн</b></div>
+      <div class="row"><span>Біозавивка<small>3 довжина</small></span><b>від 4 500 грн</b></div>
+      <div class="row"><span>Ботокс для волосся</span><b>від 500 грн</b></div>
+      <div class="row"><span>Холодне відновлення</span><b>1 000 грн</b></div>
+      <div class="row"><span>Стрижка коротка</span><b>500 грн</b></div>
+      <div class="row"><span>Укладка «Голлівуд»</span><b>1 000 грн</b></div>
+      <div class="row"><span>Вечірня зачіска зі шпильками</span><b>2 000 грн</b></div>
+    </div>
+  </div>
+
+  <div class="panel" data-p="barber" hidden>
+    <div>
+      <div class="row"><span>Стрижка під насадки</span><b>400 грн</b></div>
+      <div class="row"><span>Стрижка під насадки з фейдом</span><b>500 грн</b></div>
+      <div class="row"><span>Стрижка з фейд-переходом</span><b>від 500 грн</b></div>
+      <div class="row"><span>Стрижка ножицями</span><b>600 грн</b></div>
+      <div class="row"><span>Стрижка з виголеним малюнком</span><b>500 грн</b></div>
+      <div class="row"><span>Дитяча стрижка з лініями</span><b>600 грн</b></div>
+    </div>
+    <div>
+      <div class="row"><span>Оформлення бороди під машинку</span><b>400 грн</b></div>
+      <div class="row"><span>Оформлення бороди лезом</span><b>500 грн</b></div>
+      <div class="row"><span>Фарбування-камуфляж сивини</span><b>700 грн</b></div>
+      <div class="row"><span>Біозавивка на коротке волосся<small>без стрижки</small></span><b>2 000 грн</b></div>
+      <div class="row"><span>Масаж голови</span><b>від 300 грн</b></div>
+      <div class="row"><span>Укладання</span><b>300 грн</b></div>
+    </div>
+  </div>
+
+  <div class="panel" data-p="junior" hidden>
+    <div>
+      <div class="row"><span>Стрижка під 1 насадку</span><b>200 грн</b></div>
+      <div class="row"><span>Стрижка під насадки</span><b>300 грн</b></div>
+      <div class="row"><span>Борода</span><b>300 грн</b></div>
+      <div class="row"><span>Стрижка фейд, модельна</span><b>400 грн</b></div>
+      <div class="row"><span>Модельна стрижка</span><b>500 грн</b></div>
+    </div>
+    <div>
+      <div class="row"><span>Стрижка жіноча</span><b>від 300 грн</b></div>
+      <div class="row"><span>Фарбування коренів</span><b>700 грн</b></div>
+      <div class="row"><span>Фарбування в один тон</span><b>1 000 грн</b></div>
+      <div class="row"><span>Мелірування з тонуванням<small>1 довжина</small></span><b>1 500 грн</b></div>
+      <div class="row"><span>Накрутка, локони</span><b>1 000 грн</b></div>
+    </div>
+  </div>
+
+  <div class="panel" data-p="student" hidden>
+    <div>
+      <div class="row"><span>Стрижка чоловіча в студента</span><b>200 грн</b></div>
+      <div class="row"><span>Модельна чоловіча стрижка в студента</span><b>300 грн</b></div>
+      <div class="row"><span>Стрижка жіноча в практиканта</span><b>200 грн</b></div>
+      <div class="row"><span>Оформлення бороди в студента</span><b>200 грн</b></div>
+    </div>
+    <div>
+      <div class="row"><span>Модель на стрижку</span><b>200 грн</b></div>
+      <div class="row"><span>Модель на фарбування в один тон<small>1–3 довжина</small></span><b>500 грн</b></div>
+      <div class="row"><span>Модель на тотал блонд<small>1–3 довжина</small></span><b>1 000 грн</b></div>
+      <div class="row"><span>Модель на біозавивку</span><b>1 000 грн</b></div>
+    </div>
+  </div>
+
+  <div class="pnote">
+    <span>Студенти працюють під наглядом наставника, тому послуга триває довше. Усі ціни й вільні години — в онлайн-записі.</span>
+    <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Весь прайс і запис</a>
+  </div>
+</section>
+
+<!-- біозавивка -->
+<section id="curl">
+  <div class="curl">
+    <div class="curl-ph">
+      <figure><div class="ph"><img src="img/curl-process.jpg" alt="Процес біозавивки на бігуді"></div><figcaption>Підбираємо бігуді під потрібний кучер</figcaption></figure>
+      <figure><div class="ph"><img src="img/curl-result.jpg" alt="Результат біозавивки"></div><figcaption>Готові кучері</figcaption></figure>
+    </div>
+    <div>
+      <div class="kick">Те, чим нас знають</div>
+      <h2>Біозавивка для жінок і чоловіків</h2>
+      <p style="margin-top:calc(18*var(--s));color:var(--mute)">Кучері, які не треба щоранку накручувати. Робимо м'які хвилі на довге волосся й об'ємні кучері на коротку чоловічу стрижку.</p>
+      <ul>
+        <li>Склад підбираємо під стан волосся: на консультації подивимось, чи готове воно до завивки.</li>
+        <li>Розмір бігуді обираємо під бажаний результат, від легкої хвилі до дрібного кучеря.</li>
+        <li>Підкажемо догляд, щоб кучері трималися довше.</li>
+      </ul>
+      <div class="prices">
+        <div><b>від 2 000 грн</b>коротке волосся</div>
+        <div><b>від 4 500 грн</b>3 довжина</div>
+        <div><b>5 000 грн</b>4 довжина</div>
+      </div>
+      <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися на біозавивку</a>
+    </div>
+  </div>
+</section>
+
+<!-- роботи -->
+<section class="works" id="works">
+  <div class="sh">
+    <div><div class="kick">Роботи</div><h2>Зроблено в нашому салоні</h2></div>
+    <div class="tabs" style="margin:0">
+      <button class="tab" data-f="all" aria-selected="true">Усі</button>
+      <button class="tab" data-f="w" aria-selected="false">Жінкам</button>
+      <button class="tab" data-f="m" aria-selected="false">Чоловікам</button>
+    </div>
+  </div>
+  <div class="grid">
+    <figure data-g="w"><div class="ph"><img src="img/w-straight.jpg" alt="Гладке довге волосся"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/m-classic.jpg" alt="Класична стрижка з фейдом і бородою"></div></figure>
+    <figure data-g="w"><div class="ph"><img src="img/curl-long.jpg" alt="Біозавивка на довге волосся"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/m-curls.jpg" alt="Чоловіча біозавивка"></div></figure>
+    <figure data-g="w"><div class="ph"><img src="img/w-color.jpg" alt="Блонд з кольоровими кінчиками"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/m-beard.jpg" alt="Оформлення бороди"></div></figure>
+    <figure data-g="w"><div class="ph"><img src="img/w-blond.jpg" alt="Блонд на довге волосся"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/m-pattern.jpg" alt="Стрижка з виголеним малюнком"></div></figure>
+    <figure data-g="w"><div class="ph"><img src="img/w-dark.jpg" alt="Темне гладке волосся"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/curl-teen.jpg" alt="Кучері з фейдом"></div></figure>
+    <figure data-g="w"><div class="ph"><img src="img/w-caramel.jpg" alt="Відновлене довге волосся"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/m-crop.jpg" alt="Текстурна чоловіча стрижка"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/m-beard2.jpg" alt="Стрижка й борода"></div></figure>
+    <figure data-g="w"><div class="ph"><img src="img/w-silver.jpg" alt="Холодний блонд"></div></figure>
+    <figure data-g="m"><div class="ph"><img src="img/curl-man.jpg" alt="Біозавивка для хлопця"></div></figure>
+    <figure data-g="w"><div class="ph"><img src="img/w-brunette.jpg" alt="Довге каштанове волосся"></div></figure>
+  </div>
+  <div class="pnote" style="justify-content:center"><a class="btn btn-line" href="https://www.instagram.com/salon_style_for_you/" target="_blank" rel="noopener">Більше робіт в Instagram</a></div>
+</section>
+
+<!-- про нас -->
+<section id="about">
+  <div class="about">
+    <div class="ph"><img src="img/tetiana.jpg" alt="Тетяна Ксендзова, арт-директорка салону Style For You" style="object-position:50% 20%"></div>
+    <div>
+      <div class="kick">Про салон</div>
+      <h2>Тетяна Ксендзова та команда</h2>
+      <p class="lead">Арт-директорка й колористка. Понад 20 років фарбує, стриже й навчає майстрів.</p>
+      <p>Тетяна сама веде складні фарбування, контролює роботу залу й навчає молодших майстрів. Тому в салоні можна потрапити і до досвідченого колориста, і до молодого майстра за доступнішою ціною, а за якістю стежить одна людина.</p>
+      <p>У салоні також можна купити професійний догляд додому: Olioseta, Contempora, Nook.</p>
+      <div class="team">
+        <div><b>Тетяна Ксендзова</b><span>арт-директорка, колористка</span></div>
+        <div><b>Антоніна</b><span>VIP-барбер, майстриня</span></div>
+        <div><b>Дана</b><span>барбер-майстриня</span></div>
+        <div><b>Вікторія</b><span>барбер-майстриня</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- школа -->
+<section class="school" id="school">
+  <div class="sc-top">
+    <div>
+      <div class="kick">Школа Style For You</div>
+      <h2>Навчаємо професії з нуля і беремо на роботу</h2>
+      <p style="margin:calc(18*var(--s)) 0 calc(26*var(--s));opacity:.82">Навчання проходить у салоні, що працює: справжні клієнти, моделі й наставник поруч. Найкращих випускників запрошуємо в команду.</p>
+      <div class="why">
+        <div><b>Багато практики на моделях</b><span>Кожну стрижку й фарбування відпрацьовуєте на людях, а не лише на манекені.</span></div>
+        <div><b>Індивідуально або в групі</b><span>Курс підлаштовуємо під ваш рівень, від нуля до підвищення кваліфікації.</span></div>
+        <div><b>Диплом і робота</b><span>Після курсу отримуєте диплом, а випускників ми працевлаштовуємо.</span></div>
+      </div>
+    </div>
+    <div class="sc-ph">
+      <div class="ph"><img src="img/grad1.jpg" alt="Випускниця курсу з дипломом"></div>
+      <div class="ph" style="margin-top:calc(44*var(--s))"><img src="img/training.jpg" alt="Практика на моделях"></div>
+      <div class="ph"><img src="img/grad3.jpg" alt="Випускниця з дипломом"></div>
+      <div class="ph" style="margin-top:calc(44*var(--s))"><img src="img/grad2.jpg" alt="Вручення диплома"></div>
+    </div>
+  </div>
+  <div class="courses">
+    <div class="course"><small>з нуля</small><h3>Біозавивка</h3><p>Як підібрати склад і бігуді під результат, який хоче клієнт. Індивідуально.</p><b>15 000 грн</b></div>
+    <div class="course"><small>з нуля</small><h3>Барбер-майстер</h3><p>Фейди, бороди, машинка й ножиці. Є курс підвищення кваліфікації.</p><b>ціну уточнюйте</b></div>
+    <div class="course"><small>з нуля</small><h3>Колорист</h3><p>Тон, блонд, техніки, вихід з чорного. Є курс для практикуючих майстрів.</p><b>ціну уточнюйте</b></div>
+    <div class="course"><small>з нуля</small><h3>Жіночі й чоловічі стрижки</h3><p>Або майстер-універсал: стрижки й фарбування в одному курсі.</p><b>ціну уточнюйте</b></div>
+    <div class="course"><small>для майстрів</small><h3>Відновлення волосся</h3><p>Холодні процедури та відновлення після гарячих.</p><b>ціну уточнюйте</b></div>
+    <div class="course"><small>для себе й для роботи</small><h3>Макіяж і зачіски</h3><p>Базовий курс макіяжу, візаж для себе, накрутки й зачіски.</p><b>ціну уточнюйте</b></div>
+  </div>
+  <div class="sc-cta">
+    <a class="btn btn-rose" href="tel:+380985733992">Дізнатися про курс</a>
+    <a class="btn btn-line" href="https://www.instagram.com/salon_style_for_you/" target="_blank" rel="noopener">Написати в Instagram</a>
+    <p>Шукаємо моделей на навчання: стрижка від 200 грн.</p>
+  </div>
+</section>
+
+<!-- відгуки -->
+<section id="reviews">
+  <div class="sh">
+    <div><div class="kick">Відгуки</div><h2>Що кажуть клієнти й учениці</h2></div>
+  </div>
+  <div class="revs">
+    <div class="rev"><p>«Стрижусь тут уже більше п'яти років. Працівники завжди привітні, а топмайстриня Тоня відповідально ставиться до кожного візиту. Рекомендую!»</p><div class="who">Mykola Melnychenko<span>клієнт салону</span></div></div>
+    <div class="rev"><p>«Прийшла вперше й була приємно здивована теплою атмосферою та професіоналізмом Тетяни Анатоліївни. Стрижка стильна, фарбування якісне».</p><div class="who">Майя Ліпінська<span>клієнтка</span></div></div>
+    <div class="rev"><p>«Уже рік ходжу до Тетяни Анатоліївни: професійна, креативна, а разом із клієнтом творить справжню магію і з кольором, і зі стрижкою. І кава смачна».</p><div class="who">Алла Каплунська<span>клієнтка</span></div></div>
+    <div class="rev st"><p>«Навчалася з нуля. Майстер завжди стояв поруч і підказував, було дуже багато практики на моделях, не в кожній школі так».</p><div class="who">Людмила Кулик<span>випускниця курсу</span></div></div>
+    <div class="rev st"><p>«Пройшла курс перукаря і так сподобалось, що пішла ще на один. Тетяна Анатоліївна навчить багато нового й потрібного».</p><div class="who">Софія Дудник<span>випускниця двох курсів</span></div></div>
+    <div class="rev st"><p>«Закінчила підвищення кваліфікації. Дякую за навчання, підтримку й наставництво — взяла для себе багато нового».</p><div class="who">Yana Havrishko<span>майстриня, підвищення кваліфікації</span></div></div>
+  </div>
+</section>
+
+<!-- питання -->
+<section class="faq" id="faq">
+  <div class="faq-in">
+    <div><div class="kick">Питання</div><h2>Перед першим візитом</h2></div>
+    <div>
+      <details><summary>Як записатися?</summary><p>Онлайн через Bookon: там видно майстрів, ціни й вільний час. Або подзвоніть: 067 963 30 46, 098 573 39 92.</p></details>
+      <details><summary>Не знаю, який колір чи процедура мені підійде</summary><p>Запишіться на безкоштовну консультацію колориста (15 хвилин). Подивимось волосся, підберемо відтінок чи склад і назвемо точну ціну.</p></details>
+      <details><summary>Чим відрізняються ціни в залах?</summary><p>У VIP-залі й барбер-залі працюють досвідчені майстри. Молодші майстри й студенти беруть дешевше й працюють під наглядом наставника, тому послуга триває трохи довше.</p></details>
+      <details><summary>Як стати моделлю на навчання?</summary><p>Оберіть у Bookon розділ «Навчання» або подзвоніть. Стрижка для моделі коштує від 200 грн, фарбування — від 500 грн.</p></details>
+      <details><summary>Чи можна купити догляд додому?</summary><p>Так, у салоні є професійна косметика Olioseta, Contempora, Nook і засоби для відновлення волосся та шкіри голови.</p></details>
+      <details><summary>Хочу навчатися. З чого почати?</summary><p>Подзвоніть або напишіть в Instagram: розкажемо про найближчі старти, формат і ціну курсу.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- контакти -->
+<section id="contacts">
+  <div class="contact">
+    <div>
+      <div class="kick">Контакти</div>
+      <h2>Чекаємо в салоні</h2>
+      <dl>
+        <div><dt>Адреса</dt><dd>Вінниця, проспект Юності, 44</dd></div>
+        <div><dt>Графік</dt><dd>Щодня 9:00–20:00</dd></div>
+        <div><dt>Телефони</dt><dd><a href="tel:+380679633046">067 963 30 46</a><br><a href="tel:+380985733992">098 573 39 92</a><br><a href="tel:+380688857517">068 885 75 17</a></dd></div>
+      </dl>
+      <div class="cta" style="display:flex;gap:calc(12*var(--s));flex-wrap:wrap">
+        <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися онлайн</a>
+        <a class="btn btn-line" href="https://maps.app.goo.gl/czio6yXNMUPvHcrz6" target="_blank" rel="noopener">Прокласти маршрут</a>
+      </div>
+    </div>
+    <div class="map"><iframe title="Карта: Вінниця, проспект Юності, 44" src="https://www.google.com/maps?q=%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F,+%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82+%D0%AE%D0%BD%D0%BE%D1%81%D1%82%D1%96,+44&output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-in">
+    <a class="logo" href="#"><b>Style For You</b><small>Beauty &amp; Academy · Вінниця</small></a>
+    <nav>
+      <a href="#services">Послуги</a><a href="#price">Ціни</a><a href="#school">Навчання</a><a href="#contacts">Контакти</a>
+      <a href="https://www.instagram.com/salon_style_for_you/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+  <div class="copy">© 2026 Style For You. Салон краси, барбершоп і школа.</div>
+</footer>
+
+<a class="btn btn-main fab" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися онлайн</a>
+
+<script>
+if(location.search.includes("shot")){document.documentElement.classList.add("shot")}
+// вкладки прайсу
+const tabs=document.querySelectorAll('.price .tab'), panels=document.querySelectorAll('.price .panel');
+function showTab(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));panels.forEach(p=>p.hidden=p.dataset.p!==t);}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+document.querySelectorAll('.dir[data-tab]').forEach(a=>a.addEventListener('click',()=>showTab(a.dataset.tab)));
+// фільтр робіт
+const fb=document.querySelectorAll('.works .tab');
+fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.grid figure').forEach(f=>f.hidden=b.dataset.f!=='all'&&f.dataset.g!==b.dataset.f);}));
+</script>
+</body>
+</html>
