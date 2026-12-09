@@ -183,8 +183,55 @@ footer nav{display:flex;gap:calc(20*var(--s));flex-wrap:wrap;font-size:calc(14*v
 footer nav a{text-decoration:none;opacity:.8}
 footer .copy{margin-top:calc(34*var(--s));font-size:calc(13*var(--s));opacity:.55}
 
+/* великі кнопки запису в блоках */
+.cta-big{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:calc(16*var(--s));padding:calc(12*var(--s)) calc(14*var(--s)) calc(12*var(--s)) calc(14*var(--s));border-radius:calc(999*var(--s));text-decoration:none;transition:transform .3s,box-shadow .3s,background .3s}
+.cta-big:hover{transform:translateY(calc(-2*var(--s)))}
+.cta-big .ic{flex:0 0 auto;display:grid;place-items:center;width:calc(52*var(--s));height:calc(52*var(--s));border-radius:50%;background:rgba(255,255,255,.18)}
+.cta-big .ar{flex:0 0 auto;display:grid;place-items:center;width:calc(44*var(--s));height:calc(44*var(--s));border-radius:50%;background:#fff;margin-left:calc(10*var(--s));transition:transform .3s}
+.cta-big:hover .ar{transform:translateX(calc(4*var(--s)))}
+.cta-big svg{width:calc(24*var(--s));height:calc(24*var(--s));fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cta-big .ar svg{width:calc(20*var(--s));height:calc(20*var(--s))}
+.cta-big .tx{display:flex;flex-direction:column;gap:calc(5*var(--s))}
+.cta-big b{font:600 calc(20*var(--s))/1.1 var(--bf)}
+.cta-big small{font:500 calc(13.5*var(--s))/1.2 var(--bf);opacity:.82}
+.cta-big:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:25%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:fshine 5s ease-in-out 2.5s infinite;pointer-events:none}
+.cta-learn{display:flex;width:100%;max-width:calc(560*var(--s));padding:calc(16*var(--s)) calc(16*var(--s)) calc(16*var(--s)) calc(18*var(--s));background:linear-gradient(120deg,#d4957c,var(--rose) 55%,#b0705a);color:#fff;box-shadow:0 0 0 calc(2*var(--s)) #f3d9cc,0 calc(20*var(--s)) calc(44*var(--s)) rgba(0,0,0,.4);margin:calc(26*var(--s)) 0 calc(6*var(--s));animation:lpulse 2.8s ease-out infinite}
+.cta-learn b{font-size:calc(24*var(--s))}
+.cta-learn small{font-size:calc(14.5*var(--s));opacity:.92}
+.cta-learn .ic{width:calc(60*var(--s));height:calc(60*var(--s));background:rgba(255,255,255,.22)}
+.cta-learn .ic svg{width:calc(28*var(--s));height:calc(28*var(--s))}
+.cta-learn .ar{margin-left:auto;width:calc(52*var(--s));height:calc(52*var(--s))}
+@keyframes lpulse{0%{box-shadow:0 0 0 calc(2*var(--s)) #f3d9cc,0 0 0 calc(2*var(--s)) rgba(243,217,204,.55),0 calc(20*var(--s)) calc(44*var(--s)) rgba(0,0,0,.4)}70%,100%{box-shadow:0 0 0 calc(2*var(--s)) #f3d9cc,0 0 0 calc(16*var(--s)) rgba(243,217,204,0),0 calc(20*var(--s)) calc(44*var(--s)) rgba(0,0,0,.4)}}
+.cta-learn:hover{background:var(--rose-ink)}
+.cta-learn .ar{color:var(--rose-ink)}
+.cta-book{background:var(--green);color:#fff;box-shadow:0 calc(16*var(--s)) calc(36*var(--s)) rgba(31,58,48,.28)}
+.cta-book:hover{background:var(--green2)}
+.cta-book .ar{color:var(--green)}
+.cta-team{margin:calc(22*var(--s)) 0 calc(18*var(--s))}
+.dirs-cta{display:flex;align-items:center;justify-content:center;gap:calc(18*var(--s)) calc(28*var(--s));flex-wrap:wrap;margin-top:calc(40*var(--s));text-align:center}
+.dirs-cta p{color:var(--mute);font-size:calc(15*var(--s))}
+.faq-ask{margin-top:calc(28*var(--s));padding:calc(24*var(--s));border-radius:calc(20*var(--s));background:var(--rose-soft)}
+.faq-ask p{color:var(--ink);margin-bottom:calc(14*var(--s))}
+.faq-ask .btn{background:var(--rose-ink);color:#fff}
+.faq-ask .btn:hover{background:var(--green)}
 /* плаваюча кнопка (телефон) */
 .fab{display:none}
+/* дві плаваючі кнопки: з'являються після першого екрана */
+.fabs{position:fixed;left:50%;bottom:calc(22*var(--s));z-index:60;display:flex;align-items:stretch;padding:calc(5*var(--s));background:#fbf8f3;border-radius:calc(999*var(--s));box-shadow:0 0 0 calc(1*var(--s)) rgba(192,128,106,.45),0 calc(14*var(--s)) calc(34*var(--s)) rgba(10,20,15,.35);overflow:hidden;opacity:0;transform:translate(-50%,calc(20*var(--s)));pointer-events:none;transition:opacity .45s,transform .45s}
+.fabs.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fabs:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;animation:fshine 5s ease-in-out 1.5s infinite}
+@keyframes fshine{0%{left:-40%}35%,100%{left:120%}}
+.fabs a{--cut:calc(24*var(--s));display:flex;align-items:center;gap:calc(12*var(--s));min-height:calc(60*var(--s));text-decoration:none;transition:background .3s,transform .3s}
+.fabs a span{display:flex;flex-direction:column}
+.fabs a small{font:600 calc(10.5*var(--s))/1 var(--bf);letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:calc(5*var(--s))}
+.fabs a b{font:600 calc(16*var(--s))/1.1 var(--bf);white-space:nowrap}
+.fabs i{flex:0 0 auto;display:grid;place-items:center;width:calc(36*var(--s));height:calc(36*var(--s));border-radius:50%;background:rgba(255,255,255,.16)}
+.fabs i svg{width:calc(19*var(--s));height:calc(19*var(--s));fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fabs .f-book{background:var(--green);color:#fff;padding:0 calc(42*var(--s)) 0 calc(14*var(--s));border-radius:calc(999*var(--s)) 0 0 calc(999*var(--s));clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+.fabs .f-learn{background:var(--rose);color:#fff;padding:0 calc(14*var(--s)) 0 calc(42*var(--s));margin-left:calc(-18*var(--s));border-radius:0 calc(999*var(--s)) calc(999*var(--s)) 0;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%);flex-direction:row-reverse;text-align:right}
+.fabs .f-learn span{align-items:flex-end}
+.fabs .f-book:hover{background:var(--green2)}
+.fabs .f-learn:hover{background:var(--rose-ink)}
 
 @media (max-width:1100px){
   .nav{display:none}
@@ -212,6 +259,15 @@ footer .copy{margin-top:calc(34*var(--s));font-size:calc(13*var(--s));opacity:.5
   .logo b{font-size:calc(23*var(--s))}
   .hero .cta .btn{flex:1 1 100%}
   .free{padding:calc(26*var(--s)) calc(22*var(--s));margin:0 calc(16*var(--s))}
+  .cta-big{display:flex;width:100%;gap:calc(12*var(--s))}
+  .cta-big .ic{width:calc(44*var(--s));height:calc(44*var(--s))}
+  .cta-big b{font-size:calc(17*var(--s))}
+  .cta-big small{font-size:calc(12.5*var(--s))}
+  .cta-big .ar{margin-left:auto;width:calc(40*var(--s));height:calc(40*var(--s))}
+  .cta-learn b{font-size:calc(19*var(--s))}
+  .cta-learn .ic{width:calc(48*var(--s));height:calc(48*var(--s))}
+  .cta-learn .ar{width:calc(44*var(--s));height:calc(44*var(--s))}
+  .cta-learn{padding:calc(14*var(--s))}
   .free .btn{width:100%}
   .dirs{grid-template-columns:1fr 1fr;gap:calc(10*var(--s))}
   .dir div.t{padding:calc(12*var(--s)) calc(12*var(--s)) calc(14*var(--s))}
@@ -226,12 +282,18 @@ footer .copy{margin-top:calc(34*var(--s));font-size:calc(13*var(--s));opacity:.5
   .courses{grid-template-columns:1fr}
   .team{grid-template-columns:1fr 1fr}
   .curl-ph figure:nth-child(2){margin-top:calc(36*var(--s))}
-  .fab{display:flex;position:fixed;left:calc(16*var(--s));right:calc(16*var(--s));bottom:calc(14*var(--s));z-index:60;box-shadow:0 calc(10*var(--s)) calc(30*var(--s)) rgba(0,0,0,.22)}
+  .fabs{bottom:calc(14*var(--s));width:calc(100% - 24*var(--s));max-width:calc(420*var(--s))}
+  .fabs a{flex:1;min-height:calc(56*var(--s));gap:calc(9*var(--s))}
+  .fabs .f-book{padding:0 calc(30*var(--s)) 0 calc(10*var(--s))}
+  .fabs .f-learn{padding:0 calc(10*var(--s)) 0 calc(30*var(--s))}
+  .fabs a b{font-size:calc(15*var(--s))}
+  .fabs i{width:calc(32*var(--s));height:calc(32*var(--s))}
+  
   footer{padding-bottom:calc(96*var(--s))}
   footer .logo b{font-size:calc(36*var(--s))}
 }
-html.shot .top{position:relative} html.shot .fab{display:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
+@media (prefers-reduced-motion:reduce){.fabs:after,.cta-big:after{animation:none;display:none}.cta-learn{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -297,6 +359,9 @@ html.shot .top{position:relative} html.shot .fab{display:none}
     <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-straight.jpg" alt="Гладке блискуче волосся після відновлення"></div><div class="t"><h3>Відновлення й лікування</h3><p>Ботокс, холодне відновлення, запаювання кольору, лікування шкіри голови.</p><span class="pr">від 500 грн</span></div></a>
     <a class="dir" href="#price" data-tab="barber"><div class="ph"><img src="img/m-fade.jpg" alt="Чоловіча стрижка з фейдом"></div><div class="t"><h3>Барбер-зал</h3><p>Фейди, стрижки ножицями, бороди лезом, дитячі стрижки з малюнком.</p><span class="pr">від 300 грн</span></div></a>
     <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-brunette.jpg" alt="Укладка довгого волосся"></div><div class="t"><h3>Зачіски й макіяж</h3><p>Вечірні зачіски, голлівудська хвиля, плетіння, макіяж, брови.</p><span class="pr">від 200 грн</span></div></a>
+  </div>
+  <div class="dirs-cta">
+    <a class="cta-big cta-book" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="tx"><b>Записатися на процедуру</b><small>Майстер, ціна й вільний час — онлайн</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </section>
 
@@ -455,6 +520,7 @@ html.shot .top{position:relative} html.shot .fab{display:none}
     <div>
       <div class="kick">Про салон</div>
       <h2>Тетяна Ксендзова та команда</h2>
+      <a class="cta-big cta-book cta-team" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="tx"><b>Записатися до майстра</b><small>Оберіть майстра й вільний час онлайн</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <p class="lead">Арт-директорка й колористка. Понад 20 років фарбує, стриже й навчає майстрів.</p>
       <p>Тетяна сама веде складні фарбування, контролює роботу залу й навчає молодших майстрів. Тому в салоні можна потрапити і до досвідченого колориста, і до молодого майстра за доступнішою ціною, а за якістю стежить одна людина.</p>
       <p>У салоні також можна купити професійний догляд додому: Olioseta, Contempora, Nook.</p>
@@ -474,6 +540,7 @@ html.shot .top{position:relative} html.shot .fab{display:none}
     <div>
       <div class="kick">Школа Style For You</div>
       <h2>Навчаємо професії з нуля і беремо на роботу</h2>
+      <a class="cta-big cta-learn" href="tel:+380985733992"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg></span><span class="tx"><b>Записатися на навчання</b><small>Дзвінок у школу: 098 573 39 92</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <p style="margin:calc(18*var(--s)) 0 calc(26*var(--s));opacity:.82">Навчання проходить у салоні, що працює: справжні клієнти, моделі й наставник поруч. Найкращих випускників запрошуємо в команду.</p>
       <div class="why">
         <div><b>Багато практики на моделях</b><span>Кожну стрижку й фарбування відпрацьовуєте на людях, а не лише на манекені.</span></div>
@@ -521,7 +588,9 @@ html.shot .top{position:relative} html.shot .fab{display:none}
 <!-- питання -->
 <section class="faq" id="faq">
   <div class="faq-in">
-    <div><div class="kick">Питання</div><h2>Перед першим візитом</h2></div>
+    <div><div class="kick">Питання</div><h2>Перед першим візитом</h2>
+      <div class="faq-ask"><p>Не знайшли відповіді? Підкажемо телефоном, яка процедура чи курс вам підійде.</p><a class="btn" href="tel:+380679633046">Отримати консультацію</a></div>
+    </div>
     <div>
       <details><summary>Як записатися?</summary><p>Онлайн через Bookon: там видно майстрів, ціни й вільний час. Або подзвоніть: 067 963 30 46, 098 573 39 92.</p></details>
       <details><summary>Не знаю, який колір чи процедура мені підійде</summary><p>Запишіться на безкоштовну консультацію колориста (15 хвилин). Подивимось волосся, підберемо відтінок чи склад і назвемо точну ціну.</p></details>
@@ -565,7 +634,10 @@ html.shot .top{position:relative} html.shot .fab{display:none}
   <div class="copy">© 2026 Style For You. Салон краси, барбершоп і школа.</div>
 </footer>
 
-<a class="btn btn-main fab" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися онлайн</a>
+<nav class="fabs" id="fabs" aria-label="Швидкий перехід">
+  <a class="f-book" href="#about"><i><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></i><span><small>Салон</small><b>Записатися</b></span></a>
+  <a class="f-learn" href="#school"><i><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg></i><span><small>Школа</small><b>Навчання</b></span></a>
+</nav>
 
 <script>
 if(location.search.includes("shot")){document.documentElement.classList.add("shot")}
@@ -577,6 +649,10 @@ document.querySelectorAll('.dir[data-tab]').forEach(a=>a.addEventListener('click
 // фільтр робіт
 const fb=document.querySelectorAll('.works .tab');
 fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.grid figure').forEach(f=>f.hidden=b.dataset.f!=='all'&&f.dataset.g!==b.dataset.f);}));
+// плаваючі кнопки: після першого екрана, ховаються біля контактів
+const fabs=document.getElementById('fabs'), hero=document.querySelector('.hero'), cont=document.getElementById('contacts');
+function fabCheck(){const past=scrollY>hero.offsetTop+hero.offsetHeight*.7, near=cont.getBoundingClientRect().top<innerHeight*.85;fabs.classList.toggle('on',past&&!near);}
+addEventListener('scroll',fabCheck,{passive:true}); addEventListener('resize',fabCheck); fabCheck();
 </script>
 </body>
 </html>
