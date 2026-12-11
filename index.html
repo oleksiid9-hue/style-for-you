@@ -106,6 +106,7 @@ section{padding:calc(96*var(--s)) var(--edge)}
 .curl ul{list-style:none;margin:calc(24*var(--s)) 0 calc(30*var(--s));display:grid;gap:calc(12*var(--s))}
 .curl li{display:flex;gap:calc(12*var(--s));align-items:flex-start}
 .curl li:before{content:"";flex:0 0 calc(8*var(--s));height:calc(8*var(--s));margin-top:calc(9*var(--s));border-radius:50%;background:var(--rose)}
+.curl .cnote{color:var(--mute);font-size:calc(14.5*var(--s));margin-bottom:calc(24*var(--s))}
 .curl .prices{display:flex;gap:calc(12*var(--s));flex-wrap:wrap;margin-bottom:calc(28*var(--s))}
 .curl .prices div{background:var(--rose-soft);border-radius:calc(14*var(--s));padding:calc(12*var(--s)) calc(16*var(--s));font-size:calc(14*var(--s))}
 .curl .prices b{display:block;font:600 calc(22*var(--s)) var(--hf);color:var(--green)}
@@ -294,6 +295,19 @@ footer .copy{margin-top:calc(34*var(--s));font-size:calc(13*var(--s));opacity:.5
 }
 html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
 @media (prefers-reduced-motion:reduce){.fabs:after,.cta-big:after{animation:none;display:none}.cta-learn{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+/* вікно запису Bookon */
+.bk{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(20,30,25,.62);backdrop-filter:blur(3px);padding:calc(24*var(--s))}
+.bk.on{display:flex}
+.bk-box{position:relative;width:min(900px,100%);height:min(calc(820*var(--s)),92vh);background:#fbf8f3;border-radius:calc(20*var(--s));overflow:hidden;display:flex;flex-direction:column;box-shadow:0 calc(30*var(--s)) calc(80*var(--s)) rgba(0,0,0,.35)}
+.bk-top{display:flex;align-items:center;justify-content:space-between;gap:calc(12*var(--s));padding:calc(12*var(--s)) calc(16*var(--s));border-bottom:1px solid var(--line);font-size:calc(14*var(--s))}
+.bk-t{display:flex;flex-direction:column;gap:2px}.bk-t small{color:var(--mute);font-size:calc(12.5*var(--s))}
+.bk-top b{font:600 calc(18*var(--s)) var(--hf);color:var(--green)}
+.bk-top a{color:var(--mute);font-size:calc(13*var(--s));text-decoration:underline;margin-left:auto}
+.bk-x{width:calc(40*var(--s));height:calc(40*var(--s));border:0;border-radius:50%;background:var(--green);color:#fff;font-size:calc(22*var(--s));line-height:1;cursor:pointer;flex:none}
+.bk iframe{flex:1;width:100%;border:0;background:#fff}
+body.bk-lock{overflow:hidden}
+@media(max-width:700px){.bk{padding:0}.bk-box{width:100%;height:100%;border-radius:0}.bk-top a{font-size:12px}}
 </style>
 </head>
 <body>
@@ -303,7 +317,7 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
     <a class="logo" href="#"><b>Style For You</b><small>Beauty &amp; Academy</small></a>
     <nav class="nav">
       <a href="#services">Послуги</a>
-      <a href="#price">Ціни</a>
+      <a href="#price">Зали</a>
       <a href="#works">Роботи</a>
       <a href="#about">Про нас</a>
       <a href="#school">Навчання</a>
@@ -322,14 +336,14 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
     <h1>Стрижки, колір і кучері, з якими зручно жити</h1>
     <p class="lead">Жіночий зал, барбер-зал і власна школа перукарів. Арт-директорка Тетяна Ксендзова понад 20 років працює з кольором і навчає майстрів.</p>
     <div class="cta">
-      <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Обрати час онлайн</a>
+      <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися онлайн через Bookon</a>
       <a class="btn btn-line" href="tel:+380679633046">Подзвонити</a>
     </div>
     <div class="facts">
       <span><b>просп. Юності, 44</b></span>
       <span>Щодня <b>9:00–20:00</b></span>
-      <span>Біозавивка <b>від 2 000 грн</b></span>
-      <span>Чоловічі стрижки <b>від 300 грн</b></span>
+      <span>Біозавивка <b>для жінок і чоловіків</b></span>
+      <span>Консультація колориста <b>безкоштовно</b></span>
     </div>
   </div>
   <div class="hero-ph">
@@ -354,21 +368,21 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
     <p>Від швидкої стрижки під насадку до складного виходу з чорного кольору.</p>
   </div>
   <div class="dirs">
-    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-silver.jpg" alt="Холодний блонд"></div><div class="t"><h3>Фарбування й блонд</h3><p>Тон, корені, тотал блонд, балаяж, шатуш, камуфляж сивини.</p><span class="pr">від 1 000 грн</span></div></a>
-    <a class="dir" href="#curl"><div class="ph"><img src="img/curl-long.jpg" alt="Біозавивка на довге волосся"></div><div class="t"><h3>Біозавивка</h3><p>Кучері на коротке й довге волосся, чоловіча біозавивка.</p><span class="pr">від 2 000 грн</span></div></a>
-    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-straight.jpg" alt="Гладке блискуче волосся після відновлення"></div><div class="t"><h3>Відновлення й лікування</h3><p>Ботокс, холодне відновлення, запаювання кольору, лікування шкіри голови.</p><span class="pr">від 500 грн</span></div></a>
-    <a class="dir" href="#price" data-tab="barber"><div class="ph"><img src="img/m-fade.jpg" alt="Чоловіча стрижка з фейдом"></div><div class="t"><h3>Барбер-зал</h3><p>Фейди, стрижки ножицями, бороди лезом, дитячі стрижки з малюнком.</p><span class="pr">від 300 грн</span></div></a>
-    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-brunette.jpg" alt="Укладка довгого волосся"></div><div class="t"><h3>Зачіски й макіяж</h3><p>Вечірні зачіски, голлівудська хвиля, плетіння, макіяж, брови.</p><span class="pr">від 200 грн</span></div></a>
+    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-silver.jpg" alt="Холодний блонд"></div><div class="t"><h3>Фарбування й блонд</h3><p>Тон, корені, тотал блонд, балаяж, шатуш, камуфляж сивини.</p><span class="pr">Ціну уточнюйте під час запису</span></div></a>
+    <a class="dir" href="#curl"><div class="ph"><img src="img/curl-long.jpg" alt="Біозавивка на довге волосся"></div><div class="t"><h3>Біозавивка</h3><p>Кучері на коротке й довге волосся, чоловіча біозавивка.</p><span class="pr">Ціну уточнюйте під час запису</span></div></a>
+    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-straight.jpg" alt="Гладке блискуче волосся після відновлення"></div><div class="t"><h3>Відновлення й лікування</h3><p>Ботокс, холодне відновлення, запаювання кольору, лікування шкіри голови.</p><span class="pr">Ціну уточнюйте під час запису</span></div></a>
+    <a class="dir" href="#price" data-tab="barber"><div class="ph"><img src="img/m-fade.jpg" alt="Чоловіча стрижка з фейдом"></div><div class="t"><h3>Барбер-зал</h3><p>Фейди, стрижки ножицями, бороди лезом, дитячі стрижки з малюнком.</p><span class="pr">Ціну уточнюйте під час запису</span></div></a>
+    <a class="dir" href="#price" data-tab="vip"><div class="ph"><img src="img/w-brunette.jpg" alt="Укладка довгого волосся"></div><div class="t"><h3>Зачіски й макіяж</h3><p>Вечірні зачіски, голлівудська хвиля, плетіння, макіяж, брови.</p><span class="pr">Ціну уточнюйте під час запису</span></div></a>
   </div>
   <div class="dirs-cta">
-    <a class="cta-big cta-book" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="tx"><b>Записатися на процедуру</b><small>Майстер, ціна й вільний час — онлайн</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cta-big cta-book" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="tx"><b>Записатися на процедуру</b><small>Онлайн через Bookon: майстер, ціна й час</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </section>
 
 <!-- прайс -->
 <section class="price" id="price">
   <div class="sh">
-    <div><div class="kick">Ціни</div><h2>Обирайте зал і майстра під свій бюджет</h2></div>
+    <div><div class="kick">Зали й майстри</div><h2>Обирайте зал і майстра під свій бюджет</h2></div>
     <p>Та сама послуга в топ-майстра, молодшого майстра чи студента під наглядом — різна ціна.</p>
   </div>
   <div class="tabs" role="tablist">
@@ -381,78 +395,78 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
   <div class="panel" data-p="vip">
     <div>
       <div class="row"><span>Консультація колориста<small>колір або біозавивка, 15 хв</small></span><b>безкоштовно</b></div>
-      <div class="row"><span>Фарбування коренів крем-фарбою</span><b>від 1 500 грн</b></div>
-      <div class="row"><span>Фарбування в один тон</span><b>2 000 грн</b></div>
-      <div class="row"><span>Камуфляж сивини й вирівнювання кольору<small>1–2 довжина</small></span><b>2 000 грн</b></div>
-      <div class="row"><span>Тотал блонд, корені до 2 см<small>з тонуванням і ботоксом, 1–2 довжина</small></span><b>4 000 грн</b></div>
-      <div class="row"><span>Балаяж<small>з ботоксом і тонуванням, 2 довжина</small></span><b>5 000 грн</b></div>
-      <div class="row"><span>Air Touch<small>2–3 довжина</small></span><b>7 000 грн</b></div>
+      <div class="row"><span>Фарбування коренів крем-фарбою</span></div>
+      <div class="row"><span>Фарбування в один тон</span></div>
+      <div class="row"><span>Камуфляж сивини й вирівнювання кольору<small>1–2 довжина</small></span></div>
+      <div class="row"><span>Тотал блонд, корені до 2 см<small>з тонуванням і ботоксом, 1–2 довжина</small></span></div>
+      <div class="row"><span>Балаяж<small>з ботоксом і тонуванням, 2 довжина</small></span></div>
+      <div class="row"><span>Air Touch<small>2–3 довжина</small></span></div>
     </div>
     <div>
-      <div class="row"><span>Вихід з чорного<small>3 етапи, з ботоксом і тонуванням</small></span><b>від 7 000 грн</b></div>
-      <div class="row"><span>Біозавивка<small>3 довжина</small></span><b>від 4 500 грн</b></div>
-      <div class="row"><span>Ботокс для волосся</span><b>від 500 грн</b></div>
-      <div class="row"><span>Холодне відновлення</span><b>1 000 грн</b></div>
-      <div class="row"><span>Стрижка коротка</span><b>500 грн</b></div>
-      <div class="row"><span>Укладка «Голлівуд»</span><b>1 000 грн</b></div>
-      <div class="row"><span>Вечірня зачіска зі шпильками</span><b>2 000 грн</b></div>
+      <div class="row"><span>Вихід з чорного<small>3 етапи, з ботоксом і тонуванням</small></span></div>
+      <div class="row"><span>Біозавивка<small>3 довжина</small></span></div>
+      <div class="row"><span>Ботокс для волосся</span></div>
+      <div class="row"><span>Холодне відновлення</span></div>
+      <div class="row"><span>Стрижка коротка</span></div>
+      <div class="row"><span>Укладка «Голлівуд»</span></div>
+      <div class="row"><span>Вечірня зачіска зі шпильками</span></div>
     </div>
   </div>
 
   <div class="panel" data-p="barber" hidden>
     <div>
-      <div class="row"><span>Стрижка під насадки</span><b>400 грн</b></div>
-      <div class="row"><span>Стрижка під насадки з фейдом</span><b>500 грн</b></div>
-      <div class="row"><span>Стрижка з фейд-переходом</span><b>від 500 грн</b></div>
-      <div class="row"><span>Стрижка ножицями</span><b>600 грн</b></div>
-      <div class="row"><span>Стрижка з виголеним малюнком</span><b>500 грн</b></div>
-      <div class="row"><span>Дитяча стрижка з лініями</span><b>600 грн</b></div>
+      <div class="row"><span>Стрижка під насадки</span></div>
+      <div class="row"><span>Стрижка під насадки з фейдом</span></div>
+      <div class="row"><span>Стрижка з фейд-переходом</span></div>
+      <div class="row"><span>Стрижка ножицями</span></div>
+      <div class="row"><span>Стрижка з виголеним малюнком</span></div>
+      <div class="row"><span>Дитяча стрижка з лініями</span></div>
     </div>
     <div>
-      <div class="row"><span>Оформлення бороди під машинку</span><b>400 грн</b></div>
-      <div class="row"><span>Оформлення бороди лезом</span><b>500 грн</b></div>
-      <div class="row"><span>Фарбування-камуфляж сивини</span><b>700 грн</b></div>
-      <div class="row"><span>Біозавивка на коротке волосся<small>без стрижки</small></span><b>2 000 грн</b></div>
-      <div class="row"><span>Масаж голови</span><b>від 300 грн</b></div>
-      <div class="row"><span>Укладання</span><b>300 грн</b></div>
+      <div class="row"><span>Оформлення бороди під машинку</span></div>
+      <div class="row"><span>Оформлення бороди лезом</span></div>
+      <div class="row"><span>Фарбування-камуфляж сивини</span></div>
+      <div class="row"><span>Біозавивка на коротке волосся<small>без стрижки</small></span></div>
+      <div class="row"><span>Масаж голови</span></div>
+      <div class="row"><span>Укладання</span></div>
     </div>
   </div>
 
   <div class="panel" data-p="junior" hidden>
     <div>
-      <div class="row"><span>Стрижка під 1 насадку</span><b>200 грн</b></div>
-      <div class="row"><span>Стрижка під насадки</span><b>300 грн</b></div>
-      <div class="row"><span>Борода</span><b>300 грн</b></div>
-      <div class="row"><span>Стрижка фейд, модельна</span><b>400 грн</b></div>
-      <div class="row"><span>Модельна стрижка</span><b>500 грн</b></div>
+      <div class="row"><span>Стрижка під 1 насадку</span></div>
+      <div class="row"><span>Стрижка під насадки</span></div>
+      <div class="row"><span>Борода</span></div>
+      <div class="row"><span>Стрижка фейд, модельна</span></div>
+      <div class="row"><span>Модельна стрижка</span></div>
     </div>
     <div>
-      <div class="row"><span>Стрижка жіноча</span><b>від 300 грн</b></div>
-      <div class="row"><span>Фарбування коренів</span><b>700 грн</b></div>
-      <div class="row"><span>Фарбування в один тон</span><b>1 000 грн</b></div>
-      <div class="row"><span>Мелірування з тонуванням<small>1 довжина</small></span><b>1 500 грн</b></div>
-      <div class="row"><span>Накрутка, локони</span><b>1 000 грн</b></div>
+      <div class="row"><span>Стрижка жіноча</span></div>
+      <div class="row"><span>Фарбування коренів</span></div>
+      <div class="row"><span>Фарбування в один тон</span></div>
+      <div class="row"><span>Мелірування з тонуванням<small>1 довжина</small></span></div>
+      <div class="row"><span>Накрутка, локони</span></div>
     </div>
   </div>
 
   <div class="panel" data-p="student" hidden>
     <div>
-      <div class="row"><span>Стрижка чоловіча в студента</span><b>200 грн</b></div>
-      <div class="row"><span>Модельна чоловіча стрижка в студента</span><b>300 грн</b></div>
-      <div class="row"><span>Стрижка жіноча в практиканта</span><b>200 грн</b></div>
-      <div class="row"><span>Оформлення бороди в студента</span><b>200 грн</b></div>
+      <div class="row"><span>Стрижка чоловіча в студента</span></div>
+      <div class="row"><span>Модельна чоловіча стрижка в студента</span></div>
+      <div class="row"><span>Стрижка жіноча в практиканта</span></div>
+      <div class="row"><span>Оформлення бороди в студента</span></div>
     </div>
     <div>
-      <div class="row"><span>Модель на стрижку</span><b>200 грн</b></div>
-      <div class="row"><span>Модель на фарбування в один тон<small>1–3 довжина</small></span><b>500 грн</b></div>
-      <div class="row"><span>Модель на тотал блонд<small>1–3 довжина</small></span><b>1 000 грн</b></div>
-      <div class="row"><span>Модель на біозавивку</span><b>1 000 грн</b></div>
+      <div class="row"><span>Модель на стрижку</span></div>
+      <div class="row"><span>Модель на фарбування в один тон<small>1–3 довжина</small></span></div>
+      <div class="row"><span>Модель на тотал блонд<small>1–3 довжина</small></span></div>
+      <div class="row"><span>Модель на біозавивку</span></div>
     </div>
   </div>
 
   <div class="pnote">
-    <span>Студенти працюють під наглядом наставника, тому послуга триває довше. Усі ціни й вільні години — в онлайн-записі.</span>
-    <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Весь прайс і запис</a>
+    <span>Студенти працюють під наглядом наставника, тому послуга триває довше. Ціни змінюються, тому актуальну вартість і вільні години дивіться в онлайн-записі.</span>
+    <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Дізнатися ціну й записатися</a>
   </div>
 </section>
 
@@ -472,11 +486,7 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
         <li>Розмір бігуді обираємо під бажаний результат, від легкої хвилі до дрібного кучеря.</li>
         <li>Підкажемо догляд, щоб кучері трималися довше.</li>
       </ul>
-      <div class="prices">
-        <div><b>від 2 000 грн</b>коротке волосся</div>
-        <div><b>від 4 500 грн</b>3 довжина</div>
-        <div><b>5 000 грн</b>4 довжина</div>
-      </div>
+      <p class="cnote">Ціна залежить від довжини волосся — точну назвемо на безкоштовній консультації.</p>
       <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися на біозавивку</a>
     </div>
   </div>
@@ -520,15 +530,16 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
     <div>
       <div class="kick">Про салон</div>
       <h2>Тетяна Ксендзова та команда</h2>
-      <a class="cta-big cta-book cta-team" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="tx"><b>Записатися до майстра</b><small>Оберіть майстра й вільний час онлайн</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cta-big cta-book cta-team" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="tx"><b>Записатися до майстра</b><small>Онлайн через Bookon: майстер і вільний час</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <p class="lead">Арт-директорка й колористка. Понад 20 років фарбує, стриже й навчає майстрів.</p>
       <p>Тетяна сама веде складні фарбування, контролює роботу залу й навчає молодших майстрів. Тому в салоні можна потрапити і до досвідченого колориста, і до молодого майстра за доступнішою ціною, а за якістю стежить одна людина.</p>
       <p>У салоні також можна купити професійний догляд додому: Olioseta, Contempora, Nook.</p>
       <div class="team">
-        <div><b>Тетяна Ксендзова</b><span>арт-директорка, колористка</span></div>
-        <div><b>Антоніна</b><span>VIP-барбер, майстриня</span></div>
-        <div><b>Дана</b><span>барбер-майстриня</span></div>
-        <div><b>Вікторія</b><span>барбер-майстриня</span></div>
+        <div><b>Тетяна Ксендзова</b><span>майстер-перукар, арт-директорка, колористка</span></div>
+        <div><b>Антоніна</b><span>ТОП-барбер</span></div>
+        <div><b>Вероніка</b><span>молодший майстер</span></div>
+        <div><b>Оля</b><span>молодший барбер</span></div>
+        <div><b>Соня</b><span>молодший барбер</span></div>
       </div>
     </div>
   </div>
@@ -556,7 +567,7 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
     </div>
   </div>
   <div class="courses">
-    <div class="course"><small>з нуля</small><h3>Біозавивка</h3><p>Як підібрати склад і бігуді під результат, який хоче клієнт. Індивідуально.</p><b>15 000 грн</b></div>
+    <div class="course"><small>з нуля</small><h3>Біозавивка</h3><p>Як підібрати склад і бігуді під результат, який хоче клієнт. Індивідуально.</p><b>ціну уточнюйте</b></div>
     <div class="course"><small>з нуля</small><h3>Барбер-майстер</h3><p>Фейди, бороди, машинка й ножиці. Є курс підвищення кваліфікації.</p><b>ціну уточнюйте</b></div>
     <div class="course"><small>з нуля</small><h3>Колорист</h3><p>Тон, блонд, техніки, вихід з чорного. Є курс для практикуючих майстрів.</p><b>ціну уточнюйте</b></div>
     <div class="course"><small>з нуля</small><h3>Жіночі й чоловічі стрижки</h3><p>Або майстер-універсал: стрижки й фарбування в одному курсі.</p><b>ціну уточнюйте</b></div>
@@ -566,7 +577,7 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
   <div class="sc-cta">
     <a class="btn btn-rose" href="tel:+380985733992">Дізнатися про курс</a>
     <a class="btn btn-line" href="https://www.instagram.com/salon_style_for_you/" target="_blank" rel="noopener">Написати в Instagram</a>
-    <p>Шукаємо моделей на навчання: стрижка від 200 грн.</p>
+    <p>Шукаємо моделей на навчання: стрижки й фарбування дешевше, ніж у салоні.</p>
   </div>
 </section>
 
@@ -595,7 +606,7 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
       <details><summary>Як записатися?</summary><p>Онлайн через Bookon: там видно майстрів, ціни й вільний час. Або подзвоніть: 067 963 30 46, 098 573 39 92.</p></details>
       <details><summary>Не знаю, який колір чи процедура мені підійде</summary><p>Запишіться на безкоштовну консультацію колориста (15 хвилин). Подивимось волосся, підберемо відтінок чи склад і назвемо точну ціну.</p></details>
       <details><summary>Чим відрізняються ціни в залах?</summary><p>У VIP-залі й барбер-залі працюють досвідчені майстри. Молодші майстри й студенти беруть дешевше й працюють під наглядом наставника, тому послуга триває трохи довше.</p></details>
-      <details><summary>Як стати моделлю на навчання?</summary><p>Оберіть у Bookon розділ «Навчання» або подзвоніть. Стрижка для моделі коштує від 200 грн, фарбування — від 500 грн.</p></details>
+      <details><summary>Як стати моделлю на навчання?</summary><p>Оберіть у Bookon розділ «Навчання» або подзвоніть. Для моделей послуги дешевші, ніж у салоні. Точну ціну підкажемо під час запису.</p></details>
       <details><summary>Чи можна купити догляд додому?</summary><p>Так, у салоні є професійна косметика Olioseta, Contempora, Nook і засоби для відновлення волосся та шкіри голови.</p></details>
       <details><summary>Хочу навчатися. З чого почати?</summary><p>Подзвоніть або напишіть в Instagram: розкажемо про найближчі старти, формат і ціну курсу.</p></details>
     </div>
@@ -614,7 +625,7 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
         <div><dt>Телефони</dt><dd><a href="tel:+380679633046">067 963 30 46</a><br><a href="tel:+380985733992">098 573 39 92</a><br><a href="tel:+380688857517">068 885 75 17</a></dd></div>
       </dl>
       <div class="cta" style="display:flex;gap:calc(12*var(--s));flex-wrap:wrap">
-        <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися онлайн</a>
+        <a class="btn btn-main" href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Записатися онлайн через Bookon</a>
         <a class="btn btn-line" href="https://maps.app.goo.gl/czio6yXNMUPvHcrz6" target="_blank" rel="noopener">Прокласти маршрут</a>
       </div>
     </div>
@@ -627,7 +638,7 @@ html.shot .top{position:relative} html.shot .fab,html.shot .fabs{display:none}
   <div class="f-in">
     <a class="logo" href="#"><b>Style For You</b><small>Beauty &amp; Academy · Вінниця</small></a>
     <nav>
-      <a href="#services">Послуги</a><a href="#price">Ціни</a><a href="#school">Навчання</a><a href="#contacts">Контакти</a>
+      <a href="#services">Послуги</a><a href="#price">Зали</a><a href="#school">Навчання</a><a href="#contacts">Контакти</a>
       <a href="https://www.instagram.com/salon_style_for_you/" target="_blank" rel="noopener">Instagram</a>
     </nav>
   </div>
@@ -653,6 +664,16 @@ fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria
 const fabs=document.getElementById('fabs'), hero=document.querySelector('.hero'), cont=document.getElementById('contacts');
 function fabCheck(){const past=scrollY>hero.offsetTop+hero.offsetHeight*.7, near=cont.getBoundingClientRect().top<innerHeight*.85;fabs.classList.toggle('on',past&&!near);}
 addEventListener('scroll',fabCheck,{passive:true}); addEventListener('resize',fabCheck); fabCheck();
+</script>
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Онлайн-запис"><div class="bk-box"><div class="bk-top"><span class="bk-t"><b>Онлайн-запис через Bookon</b><small>Запис оформлюється в сервісі Bookon, салон отримає його одразу</small></span><a href="https://bookon.ua/s/salon_style_for_you" target="_blank" rel="noopener">Відкрити запис в окремій вкладці</a><button class="bk-x" type="button" aria-label="Закрити">&times;</button></div><iframe title="Онлайн-запис Style For You" data-src="https://bookon.ua/s/salon_style_for_you" allow="clipboard-write"></iframe></div></div>
+<script>
+(function(){var bk=document.getElementById('bk'),fr=bk.querySelector('iframe'),last;
+function op(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();last=e.currentTarget;if(!fr.src)fr.src=fr.dataset.src;bk.classList.add('on');document.body.classList.add('bk-lock');bk.querySelector('.bk-x').focus()}
+function cl(){bk.classList.remove('on');document.body.classList.remove('bk-lock');if(last)last.focus()}
+document.querySelectorAll('a[href*="bookon.ua"]:not(.bk a),.fabs .f-book').forEach(function(a){a.addEventListener('click',op)});
+bk.querySelector('.bk-x').addEventListener('click',cl);
+bk.addEventListener('click',function(e){if(e.target===bk)cl()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.classList.contains('on'))cl()});})();
 </script>
 </body>
 </html>
